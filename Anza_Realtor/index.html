@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Anza Realtor | Premium California Desert & Ranch Real Estate</title>
+    <meta name="description"
+        content="Discover premium custom homes, equestrian ranches, and vast land acreage in Anza and Aguanga, CA. Partner with Gerilyn B Mellin, DRE #01979115 at CGS Real Estate.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="container header-container">
+            <a href="#" class="logo-link">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                    <div class="logo-text">
+                        <span class="logo-title">ANZA REALTOR</span>
+                        <span class="logo-subtitle">@CGS Real Estate</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#listings" class="nav-item">Listings</a>
+                <a href="#calculator" class="nav-item">Calculators</a>
+                <a href="#valuation" class="nav-item">Home Valuation</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#map-section" class="nav-item">Area Guide</a>
+                <a href="#scheduler" class="btn btn-primary nav-cta">Book Consultation</a>
+            </nav>
+
+            <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-nav" id="mobile-nav-panel">
+        <a href="#listings" class="mobile-nav-item">Listings</a>
+        <a href="#calculator" class="mobile-nav-item">Calculators</a>
+        <a href="#valuation" class="mobile-nav-item">Home Valuation</a>
+        <a href="#about" class="mobile-nav-item">About</a>
+        <a href="#map-section" class="mobile-nav-item">Area Guide</a>
+        <a href="#scheduler" class="btn btn-primary mobile-nav-cta">Book Consultation</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section"
+            style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)), url('assets/hero_bg.png');">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-tagline">Premium High-Desert Acreage & Ranches</span>
+                    <h1 class="hero-title">Find Your Space in the High Desert</h1>
+                    <p class="hero-subtitle">Expert representation for equestrian estates, off-grid custom homes, and
+                        premium vacant land in Anza & Aguanga, California.</p>
+                </div>
+
+                <!-- Search Panel -->
+                <div class="search-panel">
+                    <div class="search-tabs">
+                        <button class="search-tab active" data-type="all">All Properties</button>
+                        <button class="search-tab" data-type="Residential">Homes</button>
+                        <button class="search-tab" data-type="Ranch">Ranches</button>
+                        <button class="search-tab" data-type="Land">Land</button>
+                    </div>
+                    <div class="search-bar-content">
+                        <div class="search-field select-field">
+                            <label><i class="fa-solid fa-dollar-sign"></i> Max Price</label>
+                            <select id="search-max-price">
+                                <option value="any">Any Price</option>
+                                <option value="300000">$300,000</option>
+                                <option value="500000">$500,000</option>
+                                <option value="900000">$900,000</option>
+                                <option value="1500000">$1.5M</option>
+                            </select>
+                        </div>
+                        <div class="search-field select-field">
+                            <label><i class="fa-solid fa-vector-square"></i> Min Acreage</label>
+                            <select id="search-min-acreage">
+                                <option value="any">Any Acreage</option>
+                                <option value="5">5+ Acres</option>
+                                <option value="10">10+ Acres</option>
+                                <option value="20">20+ Acres</option>
+                                <option value="30">30+ Acres</option>
+                            </select>
+                        </div>
+                        <div class="search-field text-field">
+                            <label><i class="fa-solid fa-magnifying-glass"></i> Keyword</label>
+                            <input type="text" id="search-keyword" placeholder="e.g. Well, Solar, Mountain">
+                        </div>
+                        <button class="btn btn-accent search-submit-btn" id="search-submit">
+                            <span>Search</span> <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <section class="stats-section">
+            <div class="container stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">$150M+</span>
+                    <span class="stat-label">In Local Real Estate Sold</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">10+ Years</span>
+                    <span class="stat-label">Anza Valley Specialists</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">5.0 Star</span>
+                    <span class="stat-label">Perfect Client Rating</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">DRE #01979115</span>
+                    <span class="stat-label">CGS Real Estate Licensed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listings Section -->
+        <section id="listings" class="listings-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="section-subtitle">Exclusive Portfolios</span>
+                        <h2 class="section-title">Active Desert Properties</h2>
+                    </div>
+                    <div class="listings-filter-bar">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Residential">Homes</button>
+                        <button class="filter-btn" data-filter="Ranch">Ranches</button>
+                        <button class="filter-btn" data-filter="Land">Land</button>
+                    </div>
+                </div>
+
+                <!-- Listings Grid -->
+                <div class="listings-grid" id="listings-grid">
+                    <!-- Javascript will inject listing cards here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Mortgage Calculator Section -->
+        <section id="calculator" class="calculator-section">
+            <div class="container calculator-container">
+                <div class="calc-info-side">
+                    <span class="section-subtitle">Financial Tools</span>
+                    <h2 class="section-title text-white">Mortgage Estimator</h2>
+                    <p class="calc-description">Plan your purchase in the high desert with our dynamic monthly
+                        calculator. Account for rural home loan rates and down payments.</p>
+                    <div class="payment-display">
+                        <span class="payment-amount" id="calc-result-payment">$0.00</span>
+                        <span class="payment-label">Estimated Monthly Principal & Interest</span>
+                    </div>
+                </div>
+
+                <div class="calc-inputs-side">
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="calc-home-price">Home / Land Price</label>
+                            <span class="slider-value" id="val-home-price">$750,000</span>
+                        </div>
+                        <input type="range" id="calc-home-price" min="50000" max="2000000" step="10000" value="750000">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="calc-down-payment">Down Payment</label>
+                            <span class="slider-value" id="val-down-payment">$150,000 (20%)</span>
+                        </div>
+                        <input type="range" id="calc-down-payment" min="5000" max="500000" step="5000" value="150000">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="calc-interest-rate">Interest Rate</label>
+                            <span class="slider-value" id="val-interest-rate">6.5%</span>
+                        </div>
+                        <input type="range" id="calc-interest-rate" min="2" max="10" step="0.1" value="6.5">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="calc-loan-term">Loan Term</label>
+                            <span class="slider-value" id="val-loan-term">30 Years</span>
+                        </div>
+                        <select id="calc-loan-term">
+                            <option value="30">30 Years (Fixed)</option>
+                            <option value="15">15 Years (Fixed)</option>
+                            <option value="10">10 Years (Fixed)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Property Valuation Section -->
+        <section id="valuation" class="valuation-section">
+            <div class="container valuation-container">
+                <div class="val-header-wrap">
+                    <span class="section-subtitle">Thinking of Selling?</span>
+                    <h2 class="section-title">Get a Custom Valuation Report</h2>
+                    <p class="section-desc">Anza real estate is unique. Water wells, solar capabilities, zoning, and
+                        equestrian features drastically change property value. Get a custom, human-vetted valuation
+                        estimate from a local expert.</p>
+                </div>
+
+                <div class="val-wizard-card">
+                    <!-- Step Progress -->
+                    <div class="wizard-progress">
+                        <div class="progress-step active" id="p-step-1">1<span>Property Info</span></div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" id="p-step-2">2<span>Local Details</span></div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" id="p-step-3">3<span>Contact</span></div>
+                    </div>
+
+                    <!-- Step Panels -->
+                    <div class="wizard-panels">
+                        <!-- Step 1 -->
+                        <div class="wizard-panel active" id="w-panel-1">
+                            <div class="wizard-grid-2">
+                                <div class="form-input-group">
+                                    <label for="val-address">Property Address</label>
+                                    <input type="text" id="val-address" placeholder="e.g. 38375 Indian Rd, Anza, CA">
+                                </div>
+                                <div class="form-input-group">
+                                    <label for="val-prop-type">Property Type</label>
+                                    <select id="val-prop-type">
+                                        <option value="Residential">Residential Single-Family</option>
+                                        <option value="Ranch">Equine Ranch / Homestead</option>
+                                        <option value="Land">Vacant / Raw Land</option>
+                                        <option value="Commercial">Commercial/Agricultural</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="wizard-grid-2">
+                                <div class="form-input-group">
+                                    <label for="val-acreage">Estimated Acreage</label>
+                                    <input type="number" id="val-acreage" min="0" step="0.5" placeholder="e.g. 5.5">
+                                </div>
+                                <div class="form-input-group">
+                                    <label for="val-sqft">Home Square Feet (If applicable)</label>
+                                    <input type="number" id="val-sqft" min="0" placeholder="e.g. 2100">
+                                </div>
+                            </div>
+                            <div class="wizard-nav">
+                                <div></div>
+                                <button class="btn btn-primary wizard-next" data-next="2">Next Step <i
+                                        class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="wizard-panel" id="w-panel-2">
+                            <div class="wizard-grid-2">
+                                <div class="form-input-group">
+                                    <label for="val-well-flow">Well Status / Flow Rate (GPM)</label>
+                                    <select id="val-well-flow">
+                                        <option value="unknown">Drilled - GPM Unknown</option>
+                                        <option value="high">High Yield (15+ GPM)</option>
+                                        <option value="standard">Standard Yield (5-15 GPM)</option>
+                                        <option value="low">Low Yield (<5 GPM)</option>
+                                        <option value="none">No Well / Raw Land</option>
+                                    </select>
+                                </div>
+                                <div class="form-input-group">
+                                    <label for="val-power">Power Grid Status</label>
+                                    <select id="val-power">
+                                        <option value="grid">Grid Connected (Anza Electric)</option>
+                                        <option value="solar">Solar Power System + Storage</option>
+                                        <option value="off-grid">Off-Grid (Generator Only)</option>
+                                        <option value="none">No Utilities Established</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-input-group">
+                                <label for="val-special-features">Special Features (Equestrian facilities, fencing,
+                                    outbuildings, guest quarters)</label>
+                                <textarea id="val-special-features" rows="3"
+                                    placeholder="Describe barns, arenas, solar details, or recent renovations..."></textarea>
+                            </div>
+                            <div class="wizard-nav">
+                                <button class="btn btn-secondary wizard-prev" data-prev="1"><i
+                                        class="fa-solid fa-chevron-left"></i> Back</button>
+                                <button class="btn btn-primary wizard-next" data-next="3">Next Step <i
+                                        class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="wizard-panel" id="w-panel-3">
+                            <div class="wizard-grid-2">
+                                <div class="form-input-group">
+                                    <label for="val-name">Full Name</label>
+                                    <input type="text" id="val-name" placeholder="John Doe">
+                                </div>
+                                <div class="form-input-group">
+                                    <label for="val-email">Email Address</label>
+                                    <input type="email" id="val-email" placeholder="john@example.com">
+                                </div>
+                            </div>
+                            <div class="form-input-group">
+                                <label for="val-phone">Phone Number</label>
+                                <input type="tel" id="val-phone" placeholder="(951) 555-0100">
+                            </div>
+                            <div class="wizard-nav">
+                                <button class="btn btn-secondary wizard-prev" data-prev="2"><i
+                                        class="fa-solid fa-chevron-left"></i> Back</button>
+                                <button class="btn btn-accent wizard-submit" id="val-submit-btn">Get My Valuation
+                                    Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Agent Section -->
+        <section id="about" class="about-section">
+            <div class="container about-container">
+                <div class="about-image-wrap">
+                    <img src="assets/realtor_profile.jpeg" alt="Gerilyn B Mellin - Your Anza Realtor"
+                        class="about-avatar">
+                    <div class="about-experience-badge">
+                        <span class="badge-number">10+</span>
+                        <span class="badge-text">Years Local Expert</span>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <span class="section-subtitle">Local Agent Spotlight</span>
+                    <h2 class="section-title">Gerilyn B Mellin</h2>
+                    <span class="agent-credentials">Your Anza Realtor @ CGS Real Estate | DRE #01979115</span>
+                    <p class="agent-bio">
+                        With over a decade of dedicated experience navigating the complex, beautiful terrains of the
+                        Anza Valley and Aguanga regions, I help clients secure their dream homesteads and ranches.
+                        Unlike suburban brokerages, I understand the critical nuances of rural real estate—from testing
+                        well yield and analyzing water quality to assessing solar capability, understanding equestrian
+                        zoning, and verifying fire-safe accessibility.
+                    </p>
+                    <p class="agent-bio">
+                        Whether you are purchasing raw acreage to design a custom homestead, seeking a rustic equine
+                        ranch, or transitioning to premium off-grid living, I provide direct, client-first
+                        representation. Part of the CGS Real Estate team, my goal is to guide you transparently through
+                        the California countryside buying and selling process.
+                    </p>
+
+                    <div class="agent-contact-details">
+                        <div class="contact-card">
+                            <span class="contact-icon"><i class="fa-solid fa-phone"></i></span>
+                            <div class="contact-card-text">
+                                <span class="contact-label">Call/Text Direct</span>
+                                <a href="tel:9517410123" class="contact-value">(951) 741-0123</a>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <div class="contact-card-text">
+                                <span class="contact-label">Email Directly</span>
+                                <a href="mailto:youranzarealtor@gmail.com"
+                                    class="contact-value">youranzarealtor@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map & Neighborhood Guide -->
+        <section id="map-section" class="map-section">
+            <div class="container">
+                <div class="section-header map-header">
+                    <div class="section-title-wrap">
+                        <span class="section-subtitle">High-Desert Neighborhoods</span>
+                        <h2 class="section-title">Local Area Guide</h2>
+                        <p class="map-desc">Discover the unique micro-regions around the Anza Valley and Aguanga. Click
+                            markers to explore trails, schools, vineyards, and community spots.</p>
+                    </div>
+                    <div class="map-info-panel" id="map-info-box">
+                        <h3>Anza Valley Overview</h3>
+                        <p>Hover over or click a hot-spot marker on the map to view detailed descriptions of local
+                            trails, parks, wineries, and town centers.</p>
+                    </div>
+                </div>
+                <div class="map-frame">
+                    <div id="local-guide-map"
+                        style="height: 500px; width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle text-accent">Client Feedback</span>
+                    <h2 class="section-title text-white">Loved by High-Desert Families</h2>
+                </div>
+
+                <div class="testimonials-slider-container">
+                    <div class="testimonial-slider" id="testimonial-slider-track">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i></div>
+                            <p class="testimonial-text">"Gerilyn is amazing! We looked at several land plots in Anza,
+                                and she saved us from buying a lot with a failed well report. Her local knowledge about
+                                well systems and zoning is absolutely priceless. We finally closed on our 10-acre dream
+                                ranch!"</p>
+                            <span class="client-name">Robert & Linda K.</span>
+                            <span class="client-relation">Bought a Custom Ranch in Anza</span>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i></div>
+                            <p class="testimonial-text">"Selling land in Aguanga is difficult, but Gerilyn's marketing
+                                and photography made our listing stand out. She secured multiple offers within two
+                                weeks. Her communication was perfect throughout the process."</p>
+                            <span class="client-name">David S.</span>
+                            <span class="client-relation">Sold 20 Acres in Aguanga</span>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i></div>
+                            <p class="testimonial-text">"Gerilyn helped my military family utilize our VA loan to
+                                purchase a beautiful manufactured home with equine facilities. She walked us through all
+                                the specific VA loan rural requirements seamlessly. Recommend her highly!"</p>
+                            <span class="client-name">Sergeant Michael R.</span>
+                            <span class="client-relation">Bought a Home in Anza Valley</span>
+                        </div>
+                    </div>
+
+                    <!-- Slide Controls -->
+                    <div class="slider-controls">
+                        <button class="slider-btn" id="prev-testimonial" aria-label="Previous Testimonial"><i
+                                class="fa-solid fa-chevron-left"></i></button>
+                        <div class="slider-dots" id="slider-dots-container"></div>
+                        <button class="slider-btn" id="next-testimonial" aria-label="Next Testimonial"><i
+                                class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Consultation Scheduler -->
+        <section id="scheduler" class="scheduler-section">
+            <div class="container scheduler-container">
+                <div class="schedule-intro">
+                    <span class="section-subtitle">Direct Booking</span>
+                    <h2 class="section-title">Schedule a Consultation</h2>
+                    <p class="schedule-desc">Pick a date and time that works best for you. Let's discuss your buying or
+                        selling goals in Anza Valley over the phone, in-office, or at your property.</p>
+
+                    <div class="schedule-amenities">
+                        <div class="amenity-item">
+                            <span class="amenity-icon"><i class="fa-solid fa-video"></i></span>
+                            <span class="amenity-label">Phone or Video Consultation</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="amenity-icon"><i class="fa-solid fa-map-pin"></i></span>
+                            <span class="amenity-label">In-Person Meeting in Anza</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="amenity-icon"><i class="fa-solid fa-clipboard-list"></i></span>
+                            <span class="amenity-label">Complementary Property Appraisal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scheduler-card">
+                    <div class="scheduler-step" id="sched-step-1">
+                        <h3>1. Select Date & Time</h3>
+                        <div class="calendar-widget">
+                            <div class="calendar-header">
+                                <button id="calendar-prev-month" class="cal-nav-btn"><i
+                                        class="fa-solid fa-chevron-left"></i></button>
+                                <span id="calendar-month-year">July 2026</span>
+                                <button id="calendar-next-month" class="cal-nav-btn"><i
+                                        class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-weekdays">
+                                <div>Su</div>
+                                <div>Mo</div>
+                                <div>Tu</div>
+                                <div>We</div>
+                                <div>Th</div>
+                                <div>Fr</div>
+                                <div>Sa</div>
+                            </div>
+                            <div class="calendar-days" id="calendar-days-grid">
+                                <!-- Calendar days injected here -->
+                            </div>
+                        </div>
+
+                        <div class="time-slots-wrap">
+                            <h4>Available Slots</h4>
+                            <div class="time-slots-grid" id="time-slots-container">
+                                <!-- Times injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scheduler-step hidden" id="sched-step-2">
+                        <h3>2. Confirm Details</h3>
+                        <div class="sched-summary" id="sched-selection-summary">
+                            <!-- Injected selection details -->
+                        </div>
+                        <div class="form-input-group">
+                            <label for="sched-name">Your Name</label>
+                            <input type="text" id="sched-name" placeholder="John Doe">
+                        </div>
+                        <div class="form-input-group">
+                            <label for="sched-email">Email Address</label>
+                            <input type="email" id="sched-email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-input-group">
+                            <label for="sched-notes">Goal of Meeting</label>
+                            <textarea id="sched-notes" rows="2"
+                                placeholder="e.g. Buying land, listing home, well analysis..."></textarea>
+                        </div>
+                        <div class="scheduler-nav">
+                            <button class="btn btn-secondary" id="sched-back-btn">Change Date/Time</button>
+                            <button class="btn btn-accent" id="sched-confirm-btn">Confirm Appointment</button>
+                        </div>
+                    </div>
+
+                    <!-- Success Screen -->
+                    <div class="scheduler-step hidden text-center" id="sched-step-success">
+                        <span class="success-icon"><i class="fa-regular fa-circle-check"></i></span>
+                        <h3>Appointment Scheduled!</h3>
+                        <p id="sched-success-msg">Your phone consultation is set for July 15, 2026 at 10:00 AM. A
+                            confirmation email and calendar invite have been sent to you.</p>
+                        <button class="btn btn-primary" id="sched-reset-btn">Schedule Another Meeting</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Property Details Modal overlay -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close Modal"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modal-content">
+                <!-- Javascript will inject data -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Floating Action Button -->
+    <div class="floating-cta">
+        <a href="tel:9517410123" class="float-btn" aria-label="Call Realtor"><i class="fa-solid fa-phone"></i></a>
+        <a href="#scheduler" class="float-btn accent" aria-label="Book Appointment"><i
+                class="fa-regular fa-calendar-check"></i></a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                    <span class="logo-title">ANZA REALTOR</span>
+                </div>
+                <p class="footer-desc">Providing premium, tech-forward real estate representation across the high-desert
+                    and ranch areas of Riverside County, CA.</p>
+                <span class="footer-compliance">Brokerage: CGS Real Estate | Gerilyn B Mellin DRE #01979115</span>
+                <span class="footer-va-disclaimer">Disclaimer: Anza Realtor is an independent agency network and is not
+                    affiliated with, endorsed by, or acting on behalf of the U.S. Department of Veterans Affairs.</span>
+            </div>
+
+            <div class="footer-links-wrap">
+                <div class="footer-links-group">
+                    <h4>Navigation</h4>
+                    <a href="#listings">Active Listings</a>
+                    <a href="#calculator">Mortgage Estimator</a>
+                    <a href="#valuation">Property Valuation</a>
+                    <a href="#about">About Gerilyn</a>
+                    <a href="#scheduler">Book Consultation</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Office Info</h4>
+                    <span class="office-info"><i class="fa-solid fa-map-location-dot"></i> 38375 Indian Rd #4<br>Anza,
+                        CA 92539</span>
+                    <span class="office-info"><i class="fa-solid fa-phone"></i> (951) 741-0123</span>
+                    <span class="office-info"><i class="fa-solid fa-envelope"></i> youranzarealtor@gmail.com</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <span>&copy; 2026 Your Anza Realtor @ CGS Real Estate. All rights reserved.</span>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Fair Housing Act</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script imports -->
+    <script src="app.js"></script>
+</body>
+
+</html>
